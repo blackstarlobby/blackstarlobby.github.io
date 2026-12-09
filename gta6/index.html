@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA VI Modded Catalogue · Lobby by BlackStar</title>
+<meta name="description" content="Pick your GTA VI character, outfits and vehicles, copy your codes and send them on Discord.">
+<meta property="og:title" content="GTA VI Modded Catalogue · Lobby by BlackStar">
+<meta property="og:description" content="Pick your character, outfits and vehicles. Copy your codes. Paste them on Discord.">
+<meta property="og:image" content="https://blackstarlobby.github.io/gta6/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070A1A">
+<link rel="icon" href="../logo.png">
+<link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/Outfit-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --night:#070A1A;--violet:#7B3FF2;--blue:#2E7BFF;--glow:#9FD4FF;
+  --pink:#FF3E9A;--coral:#FF6A4D;--amber:#FFB347;--ok:#5BF0B0;
+  --lucia:#FF4FA3;--jason:#4DB8FF;
+  --sun:linear-gradient(100deg,#FF3E9A 0%,#FF6A4D 52%,#FFB347 100%);
+  --dusk:linear-gradient(135deg,#7B3FF2 0%,#2E7BFF 100%);
+  --line:rgba(255,255,255,.09);--panel:rgba(18,20,48,.72);--muted:#A9AECF;--r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--night);color:#fff;font:16px/1.5 Fira,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(90% 60% at 100% 0%,rgba(123,63,242,.22),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(255,62,154,.12),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;padding:14px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 0 22px rgba(123,63,242,.6)}
+.brand span{font:800 12.5px/1.1 Outfit,sans-serif;letter-spacing:.18em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(7,10,26,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 12px Outfit,sans-serif;letter-spacing:.08em}
+.lang>button svg{width:14px;height:14px;opacity:.85}
+.lang ul{position:absolute;right:0;top:38px;margin:0;padding:6px;list-style:none;min-width:150px;border-radius:14px;background:#11142f;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.lang li button{width:100%;text-align:left;padding:9px 12px;border:0;border-radius:9px;background:none;font-size:14px}
+.lang li button:hover,.lang li button[aria-checked=true]{background:rgba(255,255,255,.08)}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,800px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero picture img{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(7,10,26,.8) 0%,rgba(7,10,26,.3) 48%,rgba(7,10,26,0) 70%),linear-gradient(0deg,var(--night) 0%,rgba(7,10,26,0) 30%)}
+.hero .wrap{padding-top:86px;padding-bottom:60px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px Outfit,sans-serif;letter-spacing:.32em;color:#ffd9ea;text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:2px;background:var(--sun);border-radius:2px}
+.gta{margin:6px 0 0;font:400 clamp(96px,17vw,210px)/.86 Anton,Impact,sans-serif;
+  background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,62,154,.35))}
+.sub{margin:6px 0 0;font:400 clamp(24px,4vw,42px)/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(7,10,26,.6);border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:600;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 15px Anton,sans-serif;background:var(--sun);color:#1a0716}
+.heroact{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+.plats{display:flex;align-items:center;gap:14px;opacity:.9}
+.plats img{height:16px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:16px;text-decoration:none;
+  font:700 17px Fira,sans-serif;background:var(--sun);color:#1a0716;box-shadow:0 10px 30px rgba(255,62,154,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,62,154,.5)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:21px;height:21px;flex:none}
+.btn.dc{background:#5865F2;color:#fff;box-shadow:0 10px 30px rgba(88,101,242,.45)}
+.btn.dc.pulse{animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(88,101,242,.35),0 10px 30px rgba(88,101,242,.6)}}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}
+.btn.ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--line);box-shadow:none}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(7,10,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:9px;padding-bottom:9px}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;font:600 14px Fira,sans-serif;color:#cfd2ee;border:1px solid transparent}
+nav.tabs a i{font:400 13px Anton,sans-serif;font-style:normal;color:var(--amber)}
+nav.tabs a.on,nav.tabs a:hover{background:rgba(255,255,255,.07);border-color:var(--line);color:#fff}
+nav.tabs a.cart{margin-left:auto;background:var(--sun);color:#1a0716}
+nav.tabs a.cart svg{width:16px;height:16px}
+nav.tabs a.cart b{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#1a0716;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+
+/* sections */
+section.sec{padding:40px 0 6px;position:relative;z-index:1}
+.banner{position:relative;min-height:200px;border-radius:24px;overflow:hidden;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,10,26,.95) 0%,rgba(7,10,26,.5) 50%,rgba(7,10,26,.05) 100%)}
+.banner .bt{display:flex;align-items:flex-end;gap:16px;padding:80px 22px 20px}
+.num{font:400 84px/.8 Anton,sans-serif;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner h2{margin:0 0 4px;font:400 clamp(30px,5vw,48px)/1 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.banner p{margin:0;max-width:620px;color:#e2e4fa;font-size:16px}
+.panel{margin-top:14px;padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.ok{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:6px;font:700 10.5px/1.6 Outfit,sans-serif;letter-spacing:.08em;background:rgba(91,240,176,.15);color:var(--ok);text-transform:uppercase}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+
+/* 01 character */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pcard{padding:18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--wc)}
+.phead{display:flex;align-items:center;gap:10px;min-height:38px}
+.pname{font:400 30px/1 Anton,sans-serif;letter-spacing:.03em;color:var(--wc);text-transform:uppercase}
+.psel{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:999px;background:color-mix(in srgb,var(--wc) 22%,transparent);border:1px solid var(--wc);font-weight:600;font-size:14px;max-width:100%}
+.psel span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psel button,.x{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.seg{display:flex;gap:4px;padding:4px;margin-top:12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--wc);color:#0b0b18}
+.search{position:relative;margin-top:10px}
+.search svg{position:absolute;left:13px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+input[type=search],select{width:100%;height:48px;padding:0 14px 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:#fff;font:16px Fira,sans-serif;outline:none}
+select{padding-left:12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aab 50%),linear-gradient(135deg,#aab 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:#11142f}
+input[type=search]:focus,select:focus{border-color:var(--glow);box-shadow:0 0 0 3px rgba(159,212,255,.18)}
+.results{margin-top:8px;max-height:244px;overflow-y:auto;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);scrollbar-width:thin}
+.rrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;text-align:left;font-size:15px}
+.rrow:hover{background:rgba(255,255,255,.05)}
+.rrow .ok{margin-left:auto}
+.rrow[aria-pressed=true]{background:color-mix(in srgb,var(--wc) 22%,transparent);box-shadow:inset 3px 0 0 var(--wc);font-weight:600}
+.rempty{padding:14px;color:var(--muted);font-size:14px}
+.lookbox{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.lookbox:empty{display:none}
+.lookbox b{display:block;font:700 11px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.looks{display:flex;flex-wrap:wrap;gap:6px}
+.looks button{min-width:44px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:700}
+.looks button[aria-pressed=true]{background:var(--wc);border-color:var(--wc);color:#0b0b18}
+.ldesc{margin:10px 0 0;font-size:14px;color:#dfe1f6}
+.pnote{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* 02 outfits */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.who{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.who button{border:0;background:none;padding:10px 18px;border-radius:10px;font:400 19px/1 Anton,sans-serif;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.who button[aria-selected=true]{background:var(--wc);color:#0b0b18}
+.who button em{font:700 12px Fira,sans-serif;font-style:normal;margin-left:7px;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.25)}
+.grp{display:flex;align-items:center;gap:12px;margin:20px 0 10px;font:700 12px Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffcfe4}
+.grp i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,62,154,.5),transparent)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.ocard{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:16px;border:1px solid var(--line);
+  background:radial-gradient(120% 70% at 50% 15%,rgba(255,106,77,.14),rgba(18,20,48,.9) 70%);transition:transform .15s,border-color .15s,box-shadow .15s}
+.ocard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.ocard img{height:180px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.ocard .on{margin-top:6px;font-size:13.5px;font-weight:600;text-align:center;line-height:1.25}
+.ocard[aria-pressed=true],.vcard[aria-pressed=true]{border-color:var(--wc,var(--amber));box-shadow:0 0 0 2px var(--wc,var(--amber)),0 12px 30px rgba(0,0,0,.4)}
+.tick{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(7,10,26,.7);border:1.5px solid rgba(255,255,255,.35);color:transparent}
+.tick svg{width:15px;height:15px}
+[aria-pressed=true] .tick{background:var(--wc,var(--amber));border-color:transparent;color:#0b0b18}
+details.custom{margin-top:22px;border-radius:var(--r);background:var(--panel);border:1px dashed rgba(255,255,255,.2)}
+details.custom summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+details.custom summary::-webkit-details-marker{display:none}
+details.custom summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--dusk);font-size:20px}
+details.custom summary b{display:block;font-size:16px}
+details.custom summary small{color:var(--muted);font-size:13.5px}
+details.custom summary::after{content:"+";margin-left:auto;font:400 26px Anton,sans-serif;color:var(--muted)}
+details.custom[open] summary::after{content:"–"}
+.cbody{padding:0 18px 18px}
+.build{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.build label{display:flex;justify-content:space-between;margin-bottom:5px;font:700 11px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfd2ee}
+.build label em{font-style:normal;color:var(--muted);letter-spacing:.04em}
+.bfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+
+/* 03 vehicles */
+.vline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vline span{padding:7px 12px;border-radius:999px;background:rgba(255,179,71,.1);border:1px solid rgba(255,179,71,.3);font-size:13.5px;font-weight:600;color:#ffe2b8}
+.vbar{margin-top:12px}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin-top:10px}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:14px;font-weight:600;color:#cfd2ee}
+.pills button[aria-pressed=true]{background:#fff;color:#0b0b18;border-color:#fff}
+.pills button em{font-style:normal;opacity:.55;margin-left:5px;font-weight:400}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.vcard{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0 0 11px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,#151838,#0c0f26);text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.vcard .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:radial-gradient(80% 90% at 50% 100%,rgba(123,63,242,.28),transparent 70%)}
+.vcard .ph img{width:100%;height:100%;object-fit:contain}
+.vcard .ph span{font-size:28px;opacity:.5}
+.vcard .vn{padding:6px 12px 0;font-weight:600;font-size:14.5px;line-height:1.25}
+.vcard .badge{position:absolute;top:8px;left:8px;z-index:2;padding:2px 8px;border-radius:6px;font:700 10px/1.6 Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--sun);color:#1a0716}
+.vcard .badge.imp{background:var(--dusk);color:#fff}
+.more{display:flex;justify-content:center;margin-top:16px}
+
+/* order */
+.order{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px;align-items:start}
+.olist h3{margin:0 0 10px;font:700 12px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.olist h3:not(:first-child){margin-top:20px}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.item{display:flex;align-items:center;gap:9px;padding:5px 6px 5px 5px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:600;max-width:100%}
+.item img{width:44px;height:44px;flex:none;border-radius:10px;object-fit:contain;background:rgba(0,0,0,.35)}
+.item img.w{width:70px}
+.item .av{flex:none;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:400 18px Anton,sans-serif;color:#0b0b18;background:var(--wc)}
+.item>span:not(.av){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.empty{padding:26px 18px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);color:var(--muted);text-align:center}
+.send{position:sticky;top:70px;text-align:center}
+.send .count{font:400 64px/1 Anton,sans-serif;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.send .cl{margin:2px 0 16px;color:var(--muted)}
+.send .btn{width:100%}
+.plat{margin:0 0 14px}
+.plat b{display:block;margin-bottom:8px;font:700 11px Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.plat div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plat button{height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);transition:border-color .15s,background .15s}
+.plat button img{height:17px;width:auto;opacity:.75}
+.plat button[aria-pressed=true]{border-color:var(--glow);background:rgba(46,123,255,.25);box-shadow:0 0 0 3px rgba(159,212,255,.15)}
+.plat button[aria-pressed=true] img{opacity:1}
+.plat.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done{display:none;margin:14px 0 0;padding:14px;border-radius:14px;background:rgba(91,240,176,.1);border:1px solid rgba(91,240,176,.35)}
+.done.on{display:block;animation:pop .35s ease}
+.done b{display:block;font-size:18px;color:var(--ok)}
+.done p{margin:2px 0 0;font-size:15px}
+.send .btn.dc{margin-top:10px}
+.send details{margin-top:14px;text-align:left}
+.send summary{cursor:pointer;font-size:13px;color:var(--muted)}
+pre.txt{margin:8px 0 0;padding:12px;border-radius:12px;background:#05071a;border:1px solid var(--line);font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;color:#e6e8ff}
+.clear{margin-top:12px;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+
+/* dock, toast, confetti, footer */
+.dock{position:fixed;left:50%;bottom:14px;z-index:40;transform:translateX(-50%) translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  display:flex;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:999px;background:rgba(17,20,47,.94);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.dock.show{transform:translateX(-50%) translateY(0)}
+.dock .sum{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.dock .sum b{min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font:400 17px Anton,sans-serif;background:var(--sun);color:#1a0716}
+.dock .btn{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;white-space:nowrap}
+.dock.bump{animation:bump .4s}
+@keyframes bump{40%{transform:translateX(-50%) scale(1.07)}}
+#toast{position:fixed;left:50%;top:16px;z-index:70;transform:translate(-50%,-160%);padding:11px 18px;border-radius:12px;background:#fff;color:#0b0b18;font-weight:600;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .3s;max-width:calc(100% - 30px);text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.cf{position:fixed;z-index:80;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+footer{position:relative;z-index:1;margin-top:56px;padding:30px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:#fff;font:800 12.5px Outfit,sans-serif;letter-spacing:.14em}
+
+@media (max-width:860px){.pgrid,.order{grid-template-columns:1fr}.send{position:static;order:-1}}
+@media (max-width:700px){
+  .hero{min-height:90svh;align-items:flex-start}
+  .hero::after{background:linear-gradient(180deg,rgba(7,10,26,.5) 0%,rgba(7,10,26,.12) 40%,rgba(7,10,26,.55) 66%,var(--night) 100%)}
+  .hero .wrap{padding-top:92px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .steps{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+  .heroact{flex-direction:column;gap:14px;width:100%;max-width:320px}
+  .heroact .btn{width:100%}
+  .banner .bt{padding:96px 16px 16px;gap:12px}
+  .num{font-size:60px}
+  .banner p{font-size:14.5px}
+  .ogrid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ocard{padding:8px 3px}
+  .ocard img{height:138px}
+  .ocard .on{font-size:12px}
+  .tick{width:24px;height:24px;top:6px;right:6px}
+  .vgrid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .vcard .vn{font-size:13px;padding:5px 9px 0}
+  nav.tabs .wrap{gap:4px;padding-left:10px;padding-right:10px}
+  nav.tabs a{padding:7px 10px;font-size:13.5px}
+  nav.tabs a i,nav.tabs a.cart span{display:none}
+  .who button{padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img src="../logo.png" alt="" width="36" height="36"><span>LOBBY BY BLACKSTAR</span></div>
+  <div class="lang">
+    <button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langCur">EN</span>
+    </button>
+    <ul id="langMenu" role="menu" hidden></ul>
+  </div>
+</div></header>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/hero9.webp">
+    <img src="img/hero.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <span class="kicker" data-t="kicker"></span>
+    <h1 class="gta">GTA VI</h1>
+    <p class="sub" data-t="sub"></p>
+    <ol class="steps" id="steps"></ol>
+    <div class="heroact">
+      <a class="btn" href="#char"><span data-t="cta"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <div class="plats"><img src="img/ps5.png" alt="PS5"><img src="img/xbox.png" alt="Xbox"></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#char" data-sec="char"><i>01</i><span data-t="nav_char"></span></a>
+  <a href="#outfits" data-sec="outfits"><i>02</i><span data-t="nav_out"></span></a>
+  <a href="#vehicles" data-sec="vehicles"><i>03</i><span data-t="nav_veh"></span></a>
+  <a href="#order" class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-t="nav_cart"></span><b id="navBadge">0</b></a>
+</div></nav>
+
+<main>
+<section class="sec" id="char"><div class="wrap">
+  <div class="banner"><img src="img/char.webp" alt="" loading="lazy" style="object-position:50% 38%"><div class="bt"><span class="num">01</span><div><h2 data-t="s1_t"></h2><p data-t="s1_s"></p></div></div></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="sec" id="outfits"><div class="wrap">
+  <div class="banner"><img src="img/outfits.webp" alt="" loading="lazy" style="object-position:50% 45%"><div class="bt"><span class="num">02</span><div><h2 data-t="s2_t"></h2><p data-t="s2_s"></p></div></div></div>
+  <div class="toolbar"><div class="who" role="tablist" id="outWho"></div></div>
+  <div id="outGrid"></div>
+  <details class="custom" id="custom">
+    <summary><span class="ic">✂️</span><span><b data-t="custom_t"></b><small data-t="custom_s"></small></span></summary>
+    <div class="cbody" id="cbody"></div>
+  </details>
+</div></section>
+
+<section class="sec" id="vehicles"><div class="wrap">
+  <div class="banner"><img src="img/vehicles.webp" alt="" loading="lazy" style="object-position:50% 72%"><div class="bt"><span class="num">03</span><div><h2 data-t="s3_t"></h2><p data-t="s3_s"></p></div></div></div>
+  <div class="vline" id="vline"></div>
+  <div class="vbar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="vq" autocomplete="off"></div></div>
+  <div class="pills" id="vcat"></div>
+  <div class="vgrid" id="vgrid"></div>
+  <div class="more" id="vmore"></div>
+</div></section>
+
+<section class="sec" id="order"><div class="wrap">
+  <div class="banner"><img src="img/hero.webp" alt="" loading="lazy" style="object-position:30% 60%"><div class="bt"><span class="num">✓</span><div><h2 data-t="s4_t"></h2><p data-t="s4_s"></p></div></div></div>
+  <div class="order">
+    <div class="panel olist" id="olist"></div>
+    <div class="panel send">
+      <div class="count" id="oCount">0</div>
+      <div class="cl" data-t="picked"></div>
+      <div class="plat" id="plat"><b data-t="plat_t"></b><div><button type="button" data-plat="PS5"><img src="img/ps5.png" alt="PS5"></button><button type="button" data-plat="Xbox"><img src="img/xbox.png" alt="Xbox"></button></div></div>
+      <button type="button" class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-t="btn_copy"></span></button>
+      <div class="done" id="done"><b data-t="copied_t"></b><p data-t="copied_s"></p></div>
+      <a class="btn dc" id="dcBtn" href="https://discord.gg/65ZuSu3PhC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 .1 13.5.4 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.7-3.7-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg><span data-t="btn_back"></span></a>
+      <details><summary data-t="see_text"></summary><pre class="txt" id="orderTxt"></pre></details>
+      <button type="button" class="clear" id="resetBtn" data-t="clear_all"></button>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>LOBBY BY BLACKSTAR</b> · Your game, maxed.</div>
+  <div class="small" data-t="foot2"></div>
+</div></footer>
+
+<div class="dock" id="dock"><div class="sum" id="dockSum"></div><a class="btn" href="#order" data-t="dock_btn"></a></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DATA;
+const VEH_MAX = 33, OUT_MAX = 10, PAGE = 60;
+const LETTERS = 'HGKENWRAVTDPUCSBZ';
+const LANGS = [['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['pt', 'Português']];
+const LI = {fr: 0, en: 1, es: 2, pt: 3};
+const KEY = 'blackstar_gta6_v2';
+const ICON_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+
+const T = {
+en: {
+  kicker: 'Modded catalogue', sub: 'Characters · Outfits · Vehicles', steps: ['Pick what you want', 'Copy your codes', 'Paste them on Discord'], cta: "Let's go",
+  nav_char: 'Character', nav_out: 'Outfits', nav_veh: 'Vehicles', nav_cart: 'My codes',
+  s1_t: 'New look', s1_s: 'Turn Lucia or Jason into an NPC or an animal from the game.',
+  npc: '🧍 NPC', ani: '🐾 Animal', q_npc: 'Search an NPC…', q_ani: 'Search an animal…', none: 'No result',
+  look: 'Look', variant: 'Variant', tested: 'Tested', choose_look: 'Choose the look', no_change: 'No change',
+  pnote: '✓ Tested = confirmed in game. The others may show small visual bugs.',
+  s2_t: 'Outfits', s2_s: 'Tap the outfits you want. Up to 10 per character.', full: (w) => `${w} already has 10 outfits (the max).`,
+  custom_t: 'Create your own outfit', custom_s: 'Mix NPC clothes piece by piece.',
+  build_hint: 'Pick a piece in each slot you want, then add the outfit.',
+  filter: 'Filter pieces (e.g. cap, Mandy…)', none_opt: '— none —', add: 'Add this outfit', reset_pieces: 'Clear',
+  cus_dup: 'This outfit is already in your codes', cus_none: 'Pick at least one piece', hidden: (n) => `${n} slot(s) hidden by the filter.`,
+  custom_name: (i) => `Custom outfit ${i}`, pieces: (n) => `${n} piece${n > 1 ? 's' : ''}`,
+  s3_t: 'Vehicles', s3_s: 'Tap the vehicles you want.', vline: ['🔧 Delivered fully upgraded', '🚗 Up to 33 vehicles'],
+  v_q: 'Search a vehicle…', cat_all: 'All', rare: '⭐ Rare editions', imp: '🔒 Impossible to get', more: (n) => `Show ${n} more`,
+  veh_full: '33 vehicles max in a save.', badge_ed: 'Rare', badge_imp: 'Exclusive',
+  s4_t: 'My codes', s4_s: 'Copy them, then paste them in your Discord ticket.',
+  h_char: 'Character', h_out: 'Outfits', h_veh: 'Vehicles', empty: 'Nothing picked yet. Start with 01 👆',
+  picked: 'items picked', btn_copy: 'Copy my codes', copied_t: '✓ Codes copied!', copied_s: 'Now paste them in your Discord ticket.',
+  btn_back: 'Back to Discord', see_text: 'See the copied text', clear_all: 'Clear everything', confirm_reset: 'Clear everything you picked?',
+  plat_t: 'My console', need_plat: 'Choose your console first 👆', need_pick: 'Pick something first 👆', added: '✓ Added',
+  dock: (n) => `<b>${n}</b>${n > 1 ? 'items' : 'item'}`, dock_btn: 'Get my codes',
+  foot2: 'Not affiliated with Rockstar Games or Take-Two Interactive.'
+},
+fr: {
+  kicker: 'Catalogue modded', sub: 'Persos · Tenues · Véhicules', steps: ['Choisis ce que tu veux', 'Copie tes codes', 'Colle-les sur Discord'], cta: "C'est parti",
+  nav_char: 'Personnage', nav_out: 'Tenues', nav_veh: 'Véhicules', nav_cart: 'Mes codes',
+  s1_t: 'Nouveau look', s1_s: 'Transforme Lucia ou Jason en PNJ ou en animal du jeu.',
+  npc: '🧍 PNJ', ani: '🐾 Animal', q_npc: 'Chercher un PNJ…', q_ani: 'Chercher un animal…', none: 'Aucun résultat',
+  look: 'Look', variant: 'Variante', tested: 'Testé', choose_look: 'Choisis le look', no_change: 'Pas de changement',
+  pnote: '✓ Testé = confirmé en jeu. Les autres peuvent avoir de petits bugs visuels.',
+  s2_t: 'Tenues', s2_s: 'Touche les tenues que tu veux. Jusqu’à 10 par personnage.', full: (w) => `${w} a déjà 10 tenues (le maximum).`,
+  custom_t: 'Crée ta propre tenue', custom_s: 'Mélange les vêtements des PNJ pièce par pièce.',
+  build_hint: 'Choisis une pièce dans chaque emplacement voulu, puis ajoute la tenue.',
+  filter: 'Filtrer les pièces (ex. casquette, Mandy…)', none_opt: '— aucune —', add: 'Ajouter cette tenue', reset_pieces: 'Vider',
+  cus_dup: 'Cette tenue est déjà dans tes codes', cus_none: 'Choisis au moins une pièce', hidden: (n) => `${n} emplacement(s) masqué(s) par le filtre.`,
+  custom_name: (i) => `Tenue perso ${i}`, pieces: (n) => `${n} pièce${n > 1 ? 's' : ''}`,
+  s3_t: 'Véhicules', s3_s: 'Touche les véhicules que tu veux.', vline: ['🔧 Livrés améliorés au max', '🚗 Jusqu’à 33 véhicules'],
+  v_q: 'Chercher un véhicule…', cat_all: 'Tous', rare: '⭐ Éditions rares', imp: '🔒 Introuvables en jeu', more: (n) => `Voir ${n} de plus`,
+  veh_full: '33 véhicules max dans une sauvegarde.', badge_ed: 'Rare', badge_imp: 'Exclusif',
+  s4_t: 'Mes codes', s4_s: 'Copie-les, puis colle-les dans ton ticket Discord.',
+  h_char: 'Personnage', h_out: 'Tenues', h_veh: 'Véhicules', empty: 'Rien de choisi pour l’instant. Commence par 01 👆',
+  picked: 'choix', btn_copy: 'Copier mes codes', copied_t: '✓ Codes copiés !', copied_s: 'Colle-les maintenant dans ton ticket Discord.',
+  btn_back: 'Retour sur Discord', see_text: 'Voir le texte copié', clear_all: 'Tout effacer', confirm_reset: 'Effacer tout ce que tu as choisi ?',
+  plat_t: 'Ma console', need_plat: 'Choisis d’abord ta console 👆', need_pick: 'Choisis d’abord quelque chose 👆', added: '✓ Ajouté',
+  dock: (n) => `<b>${n}</b>choix`, dock_btn: 'Voir mes codes',
+  foot2: 'Non affilié à Rockstar Games ni à Take-Two Interactive.'
+},
+es: {
+  kicker: 'Catálogo modded', sub: 'Personajes · Atuendos · Vehículos', steps: ['Elige lo que quieras', 'Copia tus códigos', 'Pégalos en Discord'], cta: '¡Vamos!',
+  nav_char: 'Personaje', nav_out: 'Atuendos', nav_veh: 'Vehículos', nav_cart: 'Mis códigos',
+  s1_t: 'Nuevo look', s1_s: 'Convierte a Lucia o Jason en un PNJ o un animal del juego.',
+  npc: '🧍 PNJ', ani: '🐾 Animal', q_npc: 'Busca un PNJ…', q_ani: 'Busca un animal…', none: 'Sin resultados',
+  look: 'Look', variant: 'Variante', tested: 'Probado', choose_look: 'Elige el look', no_change: 'Sin cambio',
+  pnote: '✓ Probado = confirmado en el juego. Los demás pueden tener pequeños fallos visuales.',
+  s2_t: 'Atuendos', s2_s: 'Toca los atuendos que quieras. Hasta 10 por personaje.', full: (w) => `${w} ya tiene 10 atuendos (el máximo).`,
+  custom_t: 'Crea tu propio atuendo', custom_s: 'Mezcla la ropa de los PNJ pieza a pieza.',
+  build_hint: 'Elige una pieza en cada hueco que quieras y añade el atuendo.',
+  filter: 'Filtrar piezas (p. ej. gorra, Mandy…)', none_opt: '— ninguna —', add: 'Añadir este atuendo', reset_pieces: 'Vaciar',
+  cus_dup: 'Este atuendo ya está en tus códigos', cus_none: 'Elige al menos una pieza', hidden: (n) => `${n} hueco(s) ocultos por el filtro.`,
+  custom_name: (i) => `Atuendo propio ${i}`, pieces: (n) => `${n} pieza${n > 1 ? 's' : ''}`,
+  s3_t: 'Vehículos', s3_s: 'Toca los vehículos que quieras.', vline: ['🔧 Entregados con todas las mejoras', '🚗 Hasta 33 vehículos'],
+  v_q: 'Busca un vehículo…', cat_all: 'Todos', rare: '⭐ Ediciones raras', imp: '🔒 Imposibles en el juego', more: (n) => `Ver ${n} más`,
+  veh_full: '33 vehículos máx. en una partida.', badge_ed: 'Raro', badge_imp: 'Exclusivo',
+  s4_t: 'Mis códigos', s4_s: 'Cópialos y pégalos en tu ticket de Discord.',
+  h_char: 'Personaje', h_out: 'Atuendos', h_veh: 'Vehículos', empty: 'Nada elegido todavía. Empieza por 01 👆',
+  picked: 'elegidos', btn_copy: 'Copiar mis códigos', copied_t: '✓ ¡Códigos copiados!', copied_s: 'Ahora pégalos en tu ticket de Discord.',
+  btn_back: 'Volver a Discord', see_text: 'Ver el texto copiado', clear_all: 'Borrarlo todo', confirm_reset: '¿Borrar todo lo que elegiste?',
+  plat_t: 'Mi consola', need_plat: 'Elige primero tu consola 👆', need_pick: 'Elige algo primero 👆', added: '✓ Añadido',
+  dock: (n) => `<b>${n}</b>${n > 1 ? 'elegidos' : 'elegido'}`, dock_btn: 'Ver mis códigos',
+  foot2: 'Sin afiliación con Rockstar Games ni Take-Two Interactive.'
+},
+pt: {
+  kicker: 'Catálogo modded', sub: 'Personagens · Roupas · Veículos', steps: ['Escolha o que quiser', 'Copie seus códigos', 'Cole no Discord'], cta: 'Bora!',
+  nav_char: 'Personagem', nav_out: 'Roupas', nav_veh: 'Veículos', nav_cart: 'Meus códigos',
+  s1_t: 'Novo visual', s1_s: 'Transforme Lucia ou Jason em um NPC ou animal do jogo.',
+  npc: '🧍 NPC', ani: '🐾 Animal', q_npc: 'Procure um NPC…', q_ani: 'Procure um animal…', none: 'Nenhum resultado',
+  look: 'Visual', variant: 'Variante', tested: 'Testado', choose_look: 'Escolha o visual', no_change: 'Sem mudança',
+  pnote: '✓ Testado = confirmado no jogo. Os outros podem ter pequenos bugs visuais.',
+  s2_t: 'Roupas', s2_s: 'Toque nas roupas que quiser. Até 10 por personagem.', full: (w) => `${w} já tem 10 roupas (o máximo).`,
+  custom_t: 'Crie sua própria roupa', custom_s: 'Misture as roupas dos NPCs peça por peça.',
+  build_hint: 'Escolha uma peça em cada espaço que quiser e adicione a roupa.',
+  filter: 'Filtrar peças (ex. boné, Mandy…)', none_opt: '— nenhuma —', add: 'Adicionar esta roupa', reset_pieces: 'Limpar',
+  cus_dup: 'Essa roupa já está nos seus códigos', cus_none: 'Escolha pelo menos uma peça', hidden: (n) => `${n} espaço(s) ocultos pelo filtro.`,
+  custom_name: (i) => `Roupa própria ${i}`, pieces: (n) => `${n} peça${n > 1 ? 's' : ''}`,
+  s3_t: 'Veículos', s3_s: 'Toque nos veículos que quiser.', vline: ['🔧 Entregues com todas as melhorias', '🚗 Até 33 veículos'],
+  v_q: 'Procure um veículo…', cat_all: 'Todos', rare: '⭐ Edições raras', imp: '🔒 Impossíveis no jogo', more: (n) => `Ver mais ${n}`,
+  veh_full: '33 veículos no máx. num save.', badge_ed: 'Raro', badge_imp: 'Exclusivo',
+  s4_t: 'Meus códigos', s4_s: 'Copie e cole no seu ticket do Discord.',
+  h_char: 'Personagem', h_out: 'Roupas', h_veh: 'Veículos', empty: 'Nada escolhido ainda. Comece pelo 01 👆',
+  picked: 'escolhidos', btn_copy: 'Copiar meus códigos', copied_t: '✓ Códigos copiados!', copied_s: 'Agora cole no seu ticket do Discord.',
+  btn_back: 'Voltar ao Discord', see_text: 'Ver o texto copiado', clear_all: 'Apagar tudo', confirm_reset: 'Apagar tudo o que você escolheu?',
+  plat_t: 'Meu console', need_plat: 'Escolha primeiro seu console 👆', need_pick: 'Escolha algo primeiro 👆', added: '✓ Adicionado',
+  dock: (n) => `<b>${n}</b>${n > 1 ? 'escolhidos' : 'escolhido'}`, dock_btn: 'Ver meus códigos',
+  foot2: 'Sem afiliação com a Rockstar Games ou a Take-Two Interactive.'
+}};
+
+/* ------------------------------------------------------------------ helpers */
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let LANG = 'en';
+const t = (k) => T[LANG][k];
+const nm = (x) => x[LANG] || x.en;
+const who = (w) => w === 'L' ? 'Lucia' : 'Jason';
+const wcol = (w) => `var(--${w === 'L' ? 'lucia' : 'jason'})`;
+function fresh() { return {plat: '', char: {L: null, J: null}, out: {L: [], J: []}, cus: {L: [], J: []}, cur: {L: {}, J: {}}, veh: []}; }
+let S = fresh();
+const UI = {kind: {L: 'P', J: 'P'}, q: {L: '', J: ''}, outW: 'L', cusQ: '', vq: '', vcat: 'all', vshow: PAGE};
+
+const NPCBY = {}, ANIBY = {}, OUTBY = {}, VEHBY = {}, VEHALL = [];
+D.npc.forEach((n) => NPCBY[n.n] = n);
+D.ani.forEach((a) => ANIBY[a.n] = a);
+['L', 'J'].forEach((w) => D.out[w].forEach((o) => OUTBY[o.c] = o));
+['ok', 'ed', 'imp'].forEach((k) => D.veh[k].forEach((v) => { v.k = k; VEHBY[v.c] = v; VEHALL.push(v); }));
+VEHALL.sort((a, b) => a.f - b.f || (norm(a.en) < norm(b.en) ? -1 : 1));
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify({S: S, lang: LANG})); } catch (e) {} }
+function load() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved && saved.S) { S = Object.assign(fresh(), saved.S); if (T[saved.lang]) LANG = saved.lang; }
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && T[q]) LANG = q;
+  ['L', 'J'].forEach((w) => {
+    S.out[w] = (S.out[w] || []).filter((c) => OUTBY[c]); S.cus[w] = S.cus[w] || []; S.cur[w] = S.cur[w] || {};
+    const c = S.char[w]; if (c && !(c.k === 'P' ? NPCBY[c.n] : ANIBY[c.n])) S.char[w] = null;
+    if (S.char[w]) UI.kind[w] = S.char[w].k;
+  });
+  S.veh = (S.veh || []).filter((c) => VEHBY[c]);
+  if (['PS5', 'Xbox'].indexOf(S.plat) < 0) S.plat = '';
+}
+let toastT = null;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
+function pop(el) { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function confetti(from) {
+  const r = from.getBoundingClientRect(), cols = ['#FF3E9A', '#FF6A4D', '#FFB347', '#7B3FF2', '#2E7BFF', '#5BF0B0'];
+  for (let i = 0; i < 34; i++) {
+    const p = document.createElement('i'); p.className = 'cf';
+    p.style.left = (r.left + r.width / 2) + 'px'; p.style.top = (r.top + r.height / 2) + 'px'; p.style.background = cols[i % cols.length];
+    p.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px'); p.style.setProperty('--dy', (Math.random() * -260 - 40) + 'px'); p.style.setProperty('--r', (Math.random() * 720) + 'deg');
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1200);
+  }
+}
+function copyText(s, done) {
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, s.length);
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(s).then(done, fallback); else fallback();
+}
+
+/* ------------------------------------------------------------------ texts + language */
+function texts() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.innerHTML = v; });
+  $('#langCur').textContent = LANG.toUpperCase();
+  $('#langMenu').innerHTML = LANGS.map(([c, n]) => `<li><button type="button" role="menuitemradio" data-l="${c}" aria-checked="${c === LANG}">${n}</button></li>`).join('');
+  $('#steps').innerHTML = t('steps').map((s) => `<li>${s}</li>`).join('');
+  $('#vline').innerHTML = t('vline').map((s) => `<span>${s}</span>`).join('');
+  $('#vq').placeholder = t('v_q');
+}
+function setLang(l) {
+  LANG = l; save();
+  const u = new URL(location.href); if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  history.replaceState(null, '', u);
+  renderAll();
+}
+
+/* ------------------------------------------------------------------ 01 character */
+function charCode(w) { const c = S.char[w]; return c && c.n && c.look ? c.k + w + c.n + '-' + c.look : ''; }
+const charIt = (w) => { const c = S.char[w]; return c ? (c.k === 'P' ? NPCBY[c.n] : ANIBY[c.n]) : null; };
+const isTested = (x, w) => x.t.indexOf(w) >= 0;
+function charCard(w) {
+  return `<article class="pcard" id="pc${w}" style="--wc:${wcol(w)}">
+    <div class="phead"><span class="pname">${who(w)}</span><span id="sel${w}" style="margin-left:auto;display:flex;min-width:0"></span></div>
+    <div class="seg" role="group"><button type="button" data-kind="P">${t('npc')}</button><button type="button" data-kind="A">${t('ani')}</button></div>
+    <div class="search">${ICON_SEARCH}<input type="search" id="q${w}" data-w="${w}" autocomplete="off"></div>
+    <div class="results" id="res${w}"></div>
+    <div class="lookbox" id="looks${w}"></div>
+    <p class="pnote">${t('pnote')}</p></article>`;
+}
+function fillSel(w) {
+  const it = charIt(w), c = S.char[w];
+  $('#sel' + w).innerHTML = it ? `<span class="psel"><span>✓ ${esc(nm(it))} · ${c.look}</span><button type="button" data-clear aria-label="×">×</button></span>`
+    : `<span class="small muted">${t('no_change')}</span>`;
+}
+function fillChar(w) {
+  const kind = UI.kind[w], c = S.char[w];
+  document.querySelectorAll(`#pc${w} .seg button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+  const q = $('#q' + w); q.placeholder = kind === 'P' ? t('q_npc') : t('q_ani'); q.value = UI.q[w];
+  const qq = norm(UI.q[w].trim());
+  const list = (kind === 'P' ? D.npc.filter((n) => n.l.indexOf(w) >= 0) : D.ani.slice())
+    .filter((x) => !qq || norm(nm(x)).indexOf(qq) >= 0 || norm(x.en).indexOf(qq) >= 0)
+    .sort((a, b) => (isTested(b, w) - isTested(a, w)) || norm(nm(a)).localeCompare(norm(nm(b))));
+  $('#res' + w).innerHTML = list.length ? list.map((x) =>
+    `<button type="button" class="rrow" data-n="${x.n}" aria-pressed="${!!(c && c.k === kind && c.n === x.n)}">${esc(nm(x))}${isTested(x, w) ? `<span class="ok">✓ ${t('tested')}</span>` : ''}</button>`).join('')
+    : `<div class="rempty">${t('none')}</div>`;
+  const it = c && c.k === kind ? charIt(w) : null;
+  if (!it) { $('#looks' + w).innerHTML = ''; }
+  else {
+    const n = kind === 'P' ? it.k.length : it.c;
+    let h = `<b>${esc(nm(it))} · ${t('choose_look')}</b><div class="looks">`;
+    for (let i = 1; i <= n; i++) h += `<button type="button" data-look="${i}" aria-pressed="${c.look === i}">${i}</button>`;
+    h += '</div>';
+    if (kind === 'P') h += `<p class="ldesc">${esc(it.k[c.look - 1][LI[LANG]])}</p>`;
+    $('#looks' + w).innerHTML = h;
+  }
+  fillSel(w);
+}
+function initChar() {
+  $('#pgrid').innerHTML = charCard('L') + charCard('J');
+  ['L', 'J'].forEach((w) => {
+    fillChar(w);
+    const res = $('#res' + w), on = res.querySelector('[aria-pressed=true]');
+    if (on) res.scrollTop = on.offsetTop - res.offsetTop - 70;
+  });
+}
+function keepScroll(w, fn) { const sc = $('#res' + w).scrollTop; fn(); $('#res' + w).scrollTop = sc; }
+function bindChar() {
+  const g = $('#pgrid');
+  g.addEventListener('click', (e) => {
+    const card = e.target.closest('.pcard'); if (!card) return;
+    const w = card.id.slice(2);
+    const kb = e.target.closest('[data-kind]');
+    if (kb) { UI.kind[w] = kb.dataset.kind; UI.q[w] = ''; fillChar(w); return; }
+    const row = e.target.closest('.rrow');
+    if (row) {
+      const same = S.char[w] && S.char[w].k === UI.kind[w] && S.char[w].n === row.dataset.n;
+      if (!same) S.char[w] = {k: UI.kind[w], n: row.dataset.n, look: 1};
+      keepScroll(w, () => fillChar(w)); pop($('#sel' + w)); update(!same); return;
+    }
+    const lb = e.target.closest('[data-look]');
+    if (lb && S.char[w]) { S.char[w].look = parseInt(lb.dataset.look, 10); keepScroll(w, () => fillChar(w)); update(); return; }
+    if (e.target.closest('[data-clear]')) { S.char[w] = null; keepScroll(w, () => fillChar(w)); update(); }
+  });
+  g.addEventListener('input', (e) => { const w = e.target.dataset.w; if (!w) return; UI.q[w] = e.target.value; fillChar(w); $('#q' + w).focus(); });
+}
+
+/* ------------------------------------------------------------------ 02 outfits */
+const places = (w) => S.out[w].length + S.cus[w].length;
+function cusCode(w) { const p = []; for (const L of LETTERS) { if (S.cur[w][L]) p.push(S.cur[w][L]); } return p.length ? 'C' + w + '-' + p.join('-') : ''; }
+function fillWho() {
+  $('#outfits').style.setProperty('--wc', wcol(UI.outW));
+  $('#outWho').innerHTML = ['L', 'J'].map((x) => `<button type="button" role="tab" data-who="${x}" aria-selected="${x === UI.outW}" style="--wc:${wcol(x)}">${who(x)}<em>${places(x)}/10</em></button>`).join('');
+}
+function fillOut() {
+  fillWho();
+  const w = UI.outW;
+  let h = '', g = null;
+  D.out[w].forEach((o) => {
+    const gg = o['g' + LANG] || o.gen;
+    if (gg !== g) { if (g !== null) h += '</div>'; h += `<div class="grp"><span>${esc(gg)}</span><i></i></div><div class="ogrid">`; g = gg; }
+    h += `<button type="button" class="ocard" data-c="${o.c}" aria-pressed="${S.out[w].indexOf(o.c) >= 0}"><span class="tick">${ICON_TICK}</span>` +
+      (o.p ? `<img src="${o.p}" alt="" loading="lazy" decoding="async" width="95" height="180">` : '') + `<span class="on">${esc(nm(o))}</span></button>`;
+  });
+  $('#outGrid').innerHTML = h + '</div>';
+  if ($('#custom').open) fillCustom();
+}
+function fillCustom() {
+  $('#cbody').innerHTML = `<p class="small muted" style="margin:0">${t('build_hint')}</p>
+    <div class="search">${ICON_SEARCH}<input type="search" id="cusQ" autocomplete="off" placeholder="${esc(t('filter'))}" value="${esc(UI.cusQ)}"></div>
+    <div class="build" id="cusSlots"></div>
+    <div class="bfoot"><button type="button" class="btn small" id="cusAdd">＋ ${t('add')}</button><button type="button" class="btn ghost small" id="cusReset">${t('reset_pieces')}</button></div>`;
+  fillCusSlots();
+}
+function fillCusSlots() {
+  const w = UI.outW, qq = norm(UI.cusQ.trim()), k = LI[LANG] + 1;
+  let h = '', hidden = 0;
+  D.slots.forEach((s) => {
+    const L = D.cus[w][s.l]; if (!L || !L.length) return;
+    const cur = S.cur[w][s.l] || '';
+    const hit = (x) => !qq || norm(x[k]).indexOf(qq) >= 0 || norm(x[2]).indexOf(qq) >= 0;
+    const nh = L.filter(hit).length;
+    if (qq && !nh && !cur) { hidden++; return; }
+    h += `<div><label for="sl${s.l}">${esc(nm(s))}<em>${qq ? nh + ' / ' : ''}${L.length}</em></label><select id="sl${s.l}" data-slot="${s.l}"><option value="">${t('none_opt')}</option>` +
+      L.filter((x) => hit(x) || x[0] === cur).map((x) => `<option value="${x[0]}"${x[0] === cur ? ' selected' : ''}>${esc(x[k])}</option>`).join('') + '</select></div>';
+  });
+  if (hidden) h += `<p class="small muted" style="margin:0;align-self:center">${t('hidden')(hidden)}</p>`;
+  $('#cusSlots').innerHTML = h;
+}
+function bindOut() {
+  const sec = $('#outfits');
+  $('#custom').addEventListener('toggle', () => { if ($('#custom').open) fillCustom(); });
+  sec.addEventListener('click', (e) => {
+    const wb = e.target.closest('[data-who]'); if (wb) { UI.outW = wb.dataset.who; fillOut(); return; }
+    const oc = e.target.closest('.ocard');
+    if (oc) {
+      const w = UI.outW, c = oc.dataset.c, i = S.out[w].indexOf(c);
+      if (i >= 0) S.out[w].splice(i, 1);
+      else { if (places(w) >= OUT_MAX) { toast(t('full')(who(w))); return; } S.out[w].push(c); pop(oc); }
+      oc.setAttribute('aria-pressed', i < 0); fillWho(); update(i < 0); return;
+    }
+    if (e.target.closest('#cusAdd')) {
+      const w = UI.outW, c = cusCode(w);
+      if (!c) { toast(t('cus_none')); return; }
+      if (S.cus[w].indexOf(c) >= 0) { toast(t('cus_dup')); return; }
+      if (places(w) >= OUT_MAX) { toast(t('full')(who(w))); return; }
+      S.cus[w].push(c); S.cur[w] = {}; toast(t('added')); fillCusSlots(); fillWho(); update(true); return;
+    }
+    if (e.target.closest('#cusReset')) { S.cur[UI.outW] = {}; UI.cusQ = ''; $('#cusQ').value = ''; fillCusSlots(); save(); }
+  });
+  sec.addEventListener('change', (e) => {
+    const s = e.target.dataset.slot; if (!s) return;
+    if (e.target.value) S.cur[UI.outW][s] = e.target.value; else delete S.cur[UI.outW][s];
+    save();
+  });
+  sec.addEventListener('input', (e) => { if (e.target.id !== 'cusQ') return; UI.cusQ = e.target.value; fillCusSlots(); });
+}
+
+/* ------------------------------------------------------------------ 03 vehicles */
+function vehMatch(v, cat) {
+  if (cat === '__ed' && v.k !== 'ed') return false;
+  if (cat === '__imp' && v.k !== 'imp') return false;
+  if (cat !== 'all' && cat[0] !== '_' && v.gen !== cat) return false;
+  const qq = norm(UI.vq.trim());
+  return !qq || norm(nm(v)).indexOf(qq) >= 0 || norm(v.en).indexOf(qq) >= 0 || norm(v.c).replace('-', '').indexOf(qq.replace(/[\s-]/g, '')) >= 0;
+}
+function fillVehPills() {
+  const cats = [];
+  VEHALL.forEach((v) => { if (!cats.some((c) => c[0] === v.gen)) cats.push([v.gen, v['g' + LANG] || v.gen]); });
+  const all = [['all', t('cat_all')], ['__ed', t('rare')]].concat(cats).concat([['__imp', t('imp')]]);
+  $('#vcat').innerHTML = all.map(([k, l]) => {
+    const n = VEHALL.filter((v) => vehMatch(v, k)).length;
+    return n || k === UI.vcat ? `<button type="button" data-cat="${esc(k)}" aria-pressed="${UI.vcat === k}">${esc(l)}<em>${n}</em></button>` : '';
+  }).join('');
+}
+function vcard(v) {
+  return `<button type="button" class="vcard" data-c="${v.c}" aria-pressed="${S.veh.indexOf(v.c) >= 0}"><span class="tick">${ICON_TICK}</span>` +
+    (v.k !== 'ok' ? `<span class="badge ${v.k}">${t(v.k === 'ed' ? 'badge_ed' : 'badge_imp')}</span>` : '') +
+    `<span class="ph">${v.p ? `<img src="${v.p}" alt="" loading="lazy" decoding="async" width="320" height="180">` : '<span>🚘</span>'}</span>` +
+    `<span class="vn">${esc(nm(v))}</span></button>`;
+}
+function fillVeh() {
+  fillVehPills();
+  const L = VEHALL.filter((v) => vehMatch(v, UI.vcat));
+  $('#vgrid').innerHTML = L.slice(0, UI.vshow).map(vcard).join('');
+  const rest = L.length - UI.vshow;
+  $('#vmore').innerHTML = rest > 0 ? `<button type="button" class="btn ghost small" id="vmoreBtn">${t('more')(Math.min(rest, PAGE))}</button>` : '';
+}
+function bindVeh() {
+  $('#vq').addEventListener('input', (e) => { UI.vq = e.target.value; UI.vshow = PAGE; fillVeh(); });
+  $('#vehicles').addEventListener('click', (e) => {
+    const kb = e.target.closest('[data-cat]'); if (kb) { UI.vcat = kb.dataset.cat; UI.vshow = PAGE; fillVeh(); return; }
+    if (e.target.closest('#vmoreBtn')) { UI.vshow += PAGE; fillVeh(); return; }
+    const vc = e.target.closest('.vcard');
+    if (vc) {
+      const c = vc.dataset.c, i = S.veh.indexOf(c);
+      if (i >= 0) S.veh.splice(i, 1);
+      else { if (S.veh.length >= VEH_MAX) { toast(t('veh_full')); return; } S.veh.push(c); pop(vc); }
+      vc.setAttribute('aria-pressed', i < 0); update(i < 0);
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ my codes */
+const packOut = (n) => Math.min(20, Math.ceil(n / 5) * 5);
+const packVeh = (n) => Math.min(40, Math.ceil(n / 10) * 10);
+const nOut = () => S.out.L.length + S.out.J.length + S.cus.L.length + S.cus.J.length;
+function count() { return (charCode('L') ? 1 : 0) + (charCode('J') ? 1 : 0) + nOut() + S.veh.length; }
+function orderText() {
+  const lines = [];
+  ['L', 'J'].forEach((w) => {
+    const c = S.char[w], it = charIt(w);
+    if (it) lines.push(`${who(w)} > NPC: ${charCode(w)} (${it.en}, ${c.k === 'P' ? 'look' : 'variant'} ${c.look})`);
+  });
+  ['L', 'J'].forEach((w) => { const o = S.out[w].concat(S.cus[w]); if (o.length) lines.push(`${who(w)} outfits (${o.length}): ${o.join(', ')}`); });
+  if (S.veh.length) lines.push(`Vehicles (${S.veh.length}): ${S.veh.join(', ')}`);
+  if (!lines.length) return '';
+  const packs = [];
+  if (charCode('L') || charCode('J')) packs.push('Exchange to NPC');
+  if (nOut()) packs.push(`Outfits ${packOut(nOut())}`);
+  if (S.veh.length) packs.push(`Vehicles ${packVeh(S.veh.length)}`);
+  return ['GTA VI order', 'Platform: ' + (S.plat || '?'), ''].concat(lines, ['', 'Packs: ' + packs.join(' + ')]).join('\n');
+}
+function itemHtml(thumb, title, sub, rm) {
+  return `<span class="item">${thumb}<span>${title}${sub ? `<small>${sub}</small>` : ''}</span><button type="button" class="x" data-rm="${rm}" aria-label="×">×</button></span>`;
+}
+const imgThumb = (src, wide) => `<img src="${src}" alt=""${wide ? ' class="w"' : ''}>`;
+const avThumb = (txt, col) => `<span class="av" style="--wc:${col}">${txt}</span>`;
+function fillOrder() {
+  let h = '';
+  const ch = ['L', 'J'].filter((w) => charIt(w)).map((w) => {
+    const c = S.char[w];
+    return itemHtml(avThumb(w, wcol(w)), esc(nm(charIt(w))), `${who(w)} · ${c.k === 'P' ? t('look') : t('variant')} ${c.look}`, 'c:' + w);
+  });
+  if (ch.length) h += `<h3>${t('h_char')}</h3><div class="items">${ch.join('')}</div>`;
+  const outs = [];
+  ['L', 'J'].forEach((w) => {
+    S.out[w].forEach((c) => { const o = OUTBY[c]; outs.push(itemHtml(o.p ? imgThumb(o.p) : avThumb('👕', wcol(w)), esc(nm(o)), who(w), 'o:' + w + ':' + c)); });
+    S.cus[w].forEach((c, i) => outs.push(itemHtml(avThumb('✂', wcol(w)), t('custom_name')(i + 1), `${who(w)} · ${t('pieces')(c.split('-').length - 1)}`, 'u:' + w + ':' + i)));
+  });
+  if (outs.length) h += `<h3>${t('h_out')} · ${outs.length}</h3><div class="items">${outs.join('')}</div>`;
+  if (S.veh.length) h += `<h3>${t('h_veh')} · ${S.veh.length}</h3><div class="items">${S.veh.map((c) => { const v = VEHBY[c]; return itemHtml(v.p ? imgThumb(v.p, 1) : avThumb('🚘', 'var(--amber)'), esc(nm(v)), '', 'v:' + c); }).join('')}</div>`;
+  $('#olist').innerHTML = h || `<div class="empty">${t('empty')}</div>`;
+  $('#oCount').textContent = count();
+  document.querySelectorAll('#plat [data-plat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.plat === S.plat));
+  $('#orderTxt').textContent = orderText() || '—';
+}
+function update(bump) {
+  const n = count();
+  $('#navBadge').textContent = n;
+  $('#dockSum').innerHTML = t('dock')(n);
+  if (bump) { const d = $('#dock'); d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); }
+  $('#done').classList.remove('on'); $('#dcBtn').classList.remove('pulse');
+  fillOrder(); save(); dockVis();
+}
+function bindOrder() {
+  $('#olist').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rm]'); if (!b) return;
+    const p = b.dataset.rm.split(':');
+    if (p[0] === 'c') S.char[p[1]] = null;
+    if (p[0] === 'o') S.out[p[1]] = S.out[p[1]].filter((c) => c !== p[2]);
+    if (p[0] === 'u') S.cus[p[1]].splice(parseInt(p[2], 10), 1);
+    if (p[0] === 'v') S.veh = S.veh.filter((c) => c !== p[1]);
+    initChar(); fillOut(); fillVeh(); update();
+  });
+  $('#plat').addEventListener('click', (e) => { const b = e.target.closest('[data-plat]'); if (!b) return; S.plat = b.dataset.plat; update(); });
+  $('#copyBtn').addEventListener('click', (e) => {
+    if (!count()) { toast(t('need_pick')); return; }
+    if (!S.plat) { toast(t('need_plat')); const pl = $('#plat'); pl.classList.remove('shake'); void pl.offsetWidth; pl.classList.add('shake'); return; }
+    const btn = e.currentTarget;
+    copyText(orderText(), () => { $('#done').classList.add('on'); $('#dcBtn').classList.add('pulse'); confetti(btn); });
+  });
+  $('#resetBtn').addEventListener('click', () => {
+    if (!confirm(t('confirm_reset'))) return;
+    S = fresh(); UI.q = {L: '', J: ''}; UI.cusQ = ''; renderAll();
+  });
+}
+
+/* ------------------------------------------------------------------ dock + nav */
+let inOrder = false, pastHero = false;
+function dockVis() { $('#dock').classList.toggle('show', pastHero && !inOrder && count() > 0); }
+function observe() {
+  new IntersectionObserver((ents) => ents.forEach((en) => { inOrder = en.isIntersecting; dockVis(); }), {threshold: 0.05}).observe($('#order'));
+  new IntersectionObserver((ents) => ents.forEach((en) => { pastHero = !en.isIntersecting; dockVis(); }), {threshold: 0.05}).observe($('.hero'));
+  const links = document.querySelectorAll('nav.tabs a[data-sec]');
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.sec === en.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section.sec').forEach((s) => io.observe(s));
+}
+
+/* ------------------------------------------------------------------ boot */
+function renderAll() { texts(); initChar(); fillOut(); fillVeh(); update(); }
+$('#langBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#langMenu'); m.hidden = !m.hidden; $('#langBtn').setAttribute('aria-expanded', !m.hidden); });
+$('#langMenu').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; $('#langMenu').hidden = true; setLang(b.dataset.l); });
+document.addEventListener('click', () => { $('#langMenu').hidden = true; $('#langBtn').setAttribute('aria-expanded', 'false'); });
+load();
+bindChar(); bindOut(); bindVeh(); bindOrder();
+renderAll(); observe();
+if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); window.addEventListener('load', () => el.scrollIntoView()); } }
+</script>
+</body>
+</html>
