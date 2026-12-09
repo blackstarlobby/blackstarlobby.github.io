@@ -134,6 +134,13 @@ input[type=search]:focus,select:focus{border-color:var(--glow);box-shadow:0 0 0 
 .rrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;text-align:left;font-size:15px}
 .rrow:hover{background:rgba(255,255,255,.05)}
 .rrow .ok{margin-left:auto}
+.rav{width:34px;height:34px;flex:none;border-radius:9px;object-fit:cover;object-position:50% 12%;background:rgba(255,255,255,.06)}
+.rav.a{object-position:50% 50%}
+span.rav{display:inline-block}
+.lookbox.hasp{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.lphoto{width:110px;height:150px;border-radius:12px;object-fit:cover;object-position:50% 8%;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--wc) 30%,transparent),rgba(0,0,0,.3));border:1px solid var(--line)}
+.lphoto.a{height:110px;object-position:50% 50%}
+.item img.c{object-fit:cover;object-position:50% 10%}
 .rrow[aria-pressed=true]{background:color-mix(in srgb,var(--wc) 22%,transparent);box-shadow:inset 3px 0 0 var(--wc);font-weight:600}
 .rempty{padding:14px;color:var(--muted);font-size:14px}
 .lookbox{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
@@ -550,6 +557,7 @@ function setLang(l) {
 function charCode(w) { const c = S.char[w]; return c && c.n && c.look ? c.k + w + c.n + '-' + c.look : ''; }
 const charIt = (w) => { const c = S.char[w]; return c ? (c.k === 'P' ? NPCBY[c.n] : ANIBY[c.n]) : null; };
 const isTested = (x, w) => x.t.indexOf(w) >= 0;
+const photo = (k, n) => `photos/${k === 'P' ? 'pnj' : 'ani'}/${n}.webp`;
 function charCard(w) {
   return `<article class="pcard" id="pc${w}" style="--wc:${wcol(w)}">
     <div class="phead"><span class="pname">${who(w)}</span><span id="sel${w}" style="margin-left:auto;display:flex;min-width:0"></span></div>
@@ -573,17 +581,18 @@ function fillChar(w) {
     .filter((x) => !qq || norm(nm(x)).indexOf(qq) >= 0 || norm(x.en).indexOf(qq) >= 0)
     .sort((a, b) => (isTested(b, w) - isTested(a, w)) || norm(nm(a)).localeCompare(norm(nm(b))));
   $('#res' + w).innerHTML = list.length ? list.map((x) =>
-    `<button type="button" class="rrow" data-n="${x.n}" aria-pressed="${!!(c && c.k === kind && c.n === x.n)}">${esc(nm(x))}${isTested(x, w) ? `<span class="ok">✓ ${t('tested')}</span>` : ''}</button>`).join('')
+    `<button type="button" class="rrow" data-n="${x.n}" aria-pressed="${!!(c && c.k === kind && c.n === x.n)}">${x.p ? `<img class="rav${kind === 'A' ? ' a' : ''}" src="${photo(kind, x.n)}" alt="" loading="lazy">` : '<span class="rav"></span>'}${esc(nm(x))}${isTested(x, w) ? `<span class="ok">✓ ${t('tested')}</span>` : ''}</button>`).join('')
     : `<div class="rempty">${t('none')}</div>`;
   const it = c && c.k === kind ? charIt(w) : null;
-  if (!it) { $('#looks' + w).innerHTML = ''; }
+  const lb = $('#looks' + w); lb.classList.toggle('hasp', !!(it && it.p));
+  if (!it) { lb.innerHTML = ''; }
   else {
     const n = kind === 'P' ? it.k.length : it.c;
     let h = `<b>${esc(nm(it))} · ${t('choose_look')}</b><div class="looks">`;
     for (let i = 1; i <= n; i++) h += `<button type="button" data-look="${i}" aria-pressed="${c.look === i}">${i}</button>`;
     h += '</div>';
     if (kind === 'P') h += `<p class="ldesc">${esc(it.k[c.look - 1][LI[LANG]])}</p>`;
-    $('#looks' + w).innerHTML = h;
+    lb.innerHTML = it.p ? `<img class="lphoto${kind === 'A' ? ' a' : ''}" src="${photo(kind, it.n)}" alt="${esc(nm(it))}"><div>${h}</div>` : h;
   }
   fillSel(w);
 }
@@ -761,7 +770,8 @@ function fillOrder() {
   let h = '';
   const ch = ['L', 'J'].filter((w) => charIt(w)).map((w) => {
     const c = S.char[w];
-    return itemHtml(avThumb(w, wcol(w)), esc(nm(charIt(w))), `${who(w)} · ${c.k === 'P' ? t('look') : t('variant')} ${c.look}`, 'c:' + w);
+    const it = charIt(w);
+    return itemHtml(it.p ? `<img class="c" src="${photo(c.k, c.n)}" alt="">` : avThumb(w, wcol(w)), esc(nm(charIt(w))), `${who(w)} · ${c.k === 'P' ? t('look') : t('variant')} ${c.look}`, 'c:' + w);
   });
   if (ch.length) h += `<h3>${t('h_char')}</h3><div class="items">${ch.join('')}</div>`;
   const outs = [];
