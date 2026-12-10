@@ -759,7 +759,7 @@ function orderText() {
   if (charCode('L') || charCode('J')) packs.push('Exchange to NPC');
   if (nOut()) packs.push(`Outfits ${packOut(nOut())}`);
   if (S.veh.length) packs.push(`Vehicles ${packVeh(S.veh.length)}`);
-  return ['GTA VI order', 'Platform: ' + (S.plat || '?'), ''].concat(lines, ['', 'Packs: ' + packs.join(' + ')]).join('\n');
+  return ['GTA VI order', 'Platform: ' + (S.plat || 'not specified'), ''].concat(lines, ['', 'Packs: ' + packs.join(' + ')]).join('\n');
 }
 function itemHtml(thumb, title, sub, rm) {
   return `<span class="item">${thumb}<span>${title}${sub ? `<small>${sub}</small>` : ''}</span><button type="button" class="x" data-rm="${rm}" aria-label="×">×</button></span>`;
@@ -807,7 +807,6 @@ function bindOrder() {
   $('#plat').addEventListener('click', (e) => { const b = e.target.closest('[data-plat]'); if (!b) return; S.plat = b.dataset.plat; update(); });
   $('#copyBtn').addEventListener('click', (e) => {
     if (!count()) { toast(t('need_pick')); return; }
-    if (!S.plat) { toast(t('need_plat')); const pl = $('#plat'); pl.classList.remove('shake'); void pl.offsetWidth; pl.classList.add('shake'); return; }
     const btn = e.currentTarget;
     copyText(orderText(), () => { $('#done').classList.add('on'); $('#dcBtn').classList.add('pulse'); confetti(btn); });
   });
